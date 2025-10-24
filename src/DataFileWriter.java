@@ -20,10 +20,9 @@ public class DataFileWriter {
                 writer.write(line);
                 writer.newLine();
             }
-            System.out.println("✅ Wrote " + numRows + " rows to " + filename);
+            System.out.println("Wrote " + numRows + " rows to " + filename);
         } catch (IOException e) {
-            System.out.println("⚠️ Error writing to file: " + filename);
+            System.out.println("Error writing to file: " + filename);
             e.printStackTrace();
         }
-    }
-}
+    }}

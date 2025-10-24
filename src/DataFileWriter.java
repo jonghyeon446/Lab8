@@ -4,11 +4,11 @@ import java.io.IOException;
 import java.util.Random;
 
 public class DataFileWriter {
-    public void writeDataFile(String filename) {
+    public void writeDataFile(String filename, int numRows) {
         Random random = new Random();
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {
-            for (int i = 0; i < 10; i++) {
+            for (int i = 0; i < numRows; i++) {
                 int a = random.nextInt(100);
                 int b = random.nextInt(100);
                 int c = random.nextInt(10) - 5;
@@ -20,7 +20,7 @@ public class DataFileWriter {
                 writer.write(line);
                 writer.newLine();
             }
-            System.out.println("✅ Data file written successfully: " + filename);
+            System.out.println("✅ Wrote " + numRows + " rows to " + filename);
         } catch (IOException e) {
             System.out.println("⚠️ Error writing to file: " + filename);
             e.printStackTrace();
